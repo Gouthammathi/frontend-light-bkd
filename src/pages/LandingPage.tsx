@@ -66,23 +66,23 @@ const LandingPage = () => {
   const [isChatOpen, setIsChatOpen] = useState(false)
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
+    <div className="min-h-screen bg-white text-slate-900">
       <Header />
-      <main className="mx-auto max-w-6xl space-y-24 px-6 pb-28 pt-16">
+      <main className="mx-auto max-w-6xl space-y-20 px-4 pb-24 pt-12 sm:px-6 sm:pt-16">
         <section id="hero" className="grid gap-12 lg:grid-cols-2">
           <div className="space-y-8">
-            <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1 text-xs font-semibold uppercase tracking-[0.3em] text-blue-200">
+            <span className="inline-flex w-fit items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-1 text-xs font-semibold uppercase tracking-[0.3em] text-blue-500">
               Private banking · onboarding
             </span>
             <div className="space-y-4">
-              <h1 className="text-4xl font-semibold leading-tight text-white md:text-5xl">
+              <h1 className="text-3xl font-semibold leading-tight text-slate-900 sm:text-4xl md:text-5xl">
                 Faster onboarding for high-value relationships.
               </h1>
-              <p className="text-lg text-slate-300">
+              <p className="text-lg text-slate-600">
                 Automate due diligence, eliminate back-and-forth, and give clients a guided welcome with AI-assisted workflows.
               </p>
             </div>
-            <ul className="space-y-3 text-sm text-slate-300">
+            <ul className="space-y-3 text-sm text-slate-600">
               {[
                 'Upload IDs, certificates, or policies directly into the secure chatbot.',
                 'Receive instant validation, remediation tasks, and compliant summaries.',
@@ -97,37 +97,37 @@ const LandingPage = () => {
             <div className="flex flex-wrap gap-4">
               <Link
                 to="/signup"
-                className="rounded-full bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 px-6 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/40 transition hover:scale-105"
+                className="w-full rounded-full bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 px-6 py-3 text-center text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/40 transition hover:scale-105 sm:w-auto"
               >
                 Request onboarding access
               </Link>
               <button
                 type="button"
                 onClick={() => setIsChatOpen(true)}
-                className="rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white transition hover:border-white/60 hover:bg-white/10"
+                className="w-full rounded-full border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-900 transition hover:border-slate-500 hover:bg-slate-100 sm:w-auto"
               >
                 Talk to the assistant
               </button>
             </div>
           </div>
-          <div className="rounded-3xl border border-white/10 bg-white/5 p-8 text-slate-200 shadow-2xl shadow-blue-900/30">
+          <div className="rounded-3xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-6 text-slate-700 shadow-2xl shadow-slate-200 sm:p-8">
             <div className="space-y-6">
-              <div className="rounded-2xl bg-slate-950/40 p-6">
-                <p className="text-sm uppercase tracking-widest text-slate-400">Client overview</p>
-                <h3 className="mt-2 text-2xl font-semibold text-white">Digital Asset Desk</h3>
-                <p className="text-sm text-slate-400">Tier 1 onboarding · multi-entity structure</p>
+              <div className="rounded-2xl bg-white p-6 shadow-sm">
+                <p className="text-sm uppercase tracking-widest text-slate-500">Client overview</p>
+                <h3 className="mt-2 text-2xl font-semibold text-slate-900">Digital Asset Desk</h3>
+                <p className="text-sm text-slate-500">Tier 1 onboarding · multi-entity structure</p>
               </div>
               <div className="grid gap-4 sm:grid-cols-3">
                 {stats.map((stat) => (
-                  <div key={stat.label} className="rounded-2xl border border-white/10 bg-slate-950/50 px-4 py-3 text-center">
-                    <p className="text-xl font-semibold text-white">{stat.value}</p>
-                    <p className="text-xs uppercase tracking-widest text-slate-400">{stat.label}</p>
+                  <div key={stat.label} className="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-center shadow-sm">
+                    <p className="text-xl font-semibold text-slate-900">{stat.value}</p>
+                    <p className="text-xs uppercase tracking-widest text-slate-500">{stat.label}</p>
                   </div>
                 ))}
               </div>
-              <div className="rounded-2xl bg-gradient-to-br from-blue-500/20 via-indigo-500/20 to-violet-500/20 p-5">
-                <p className="text-sm text-slate-200">“We replaced 47 manual checkpoints with a single guided experience. Clients finish in hours, not weeks.”</p>
-                <p className="mt-3 text-xs text-slate-400">Head of Client Experience · XBTO</p>
+              <div className="rounded-2xl bg-gradient-to-r from-blue-50 via-cyan-50 to-emerald-50 p-5">
+                <p className="text-sm text-slate-700">“We replaced 47 manual checkpoints with a single guided experience. Clients finish in hours, not weeks.”</p>
+                <p className="mt-3 text-xs text-slate-500">Head of Client Experience · XBTO</p>
               </div>
             </div>
           </div>
@@ -135,19 +135,19 @@ const LandingPage = () => {
 
         <section id="solutions" className="space-y-8">
           <div>
-            <p className="text-xs uppercase tracking-[0.35em] text-blue-200">Solutions</p>
+            <p className="text-xs uppercase tracking-[0.35em] text-blue-500">Solutions</p>
             <h2 className="mt-3 text-3xl font-semibold">Purpose-built for institutional onboarding.</h2>
-            <p className="text-slate-400">Every touchpoint, from verification to treasury activation, orchestrated from a single pane.</p>
+            <p className="text-slate-600">Every touchpoint, from verification to treasury activation, orchestrated from a single pane.</p>
           </div>
-          <div className="grid gap-6 lg:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {solutionCards.map((card) => (
-              <div key={card.title} className="rounded-3xl border border-white/10 bg-slate-900/70 p-6 shadow-lg shadow-black/30">
-                <h3 className="text-xl font-semibold text-white">{card.title}</h3>
-                <p className="mt-2 text-sm text-slate-400">{card.description}</p>
-                <ul className="mt-4 space-y-2 text-sm text-slate-300">
+              <div key={card.title} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-lg shadow-slate-200">
+                <h3 className="text-xl font-semibold text-slate-900">{card.title}</h3>
+                <p className="mt-2 text-sm text-slate-600">{card.description}</p>
+                <ul className="mt-4 space-y-2 text-sm text-slate-600">
                   {card.bullets.map((bullet) => (
                     <li key={bullet} className="flex items-center gap-2">
-                      <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
                       {bullet}
                     </li>
                   ))}
@@ -159,17 +159,17 @@ const LandingPage = () => {
 
         <section id="onboarding" className="space-y-10">
           <div className="flex flex-col gap-2">
-            <p className="text-xs uppercase tracking-[0.4em] text-emerald-200">Experience</p>
+            <p className="text-xs uppercase tracking-[0.4em] text-emerald-500">Experience</p>
             <h2 className="text-3xl font-semibold">Guided onboarding in four clear steps.</h2>
-            <p className="text-slate-400">Clients track progress in real time; teams collaborate without emails or spreadsheets.</p>
+            <p className="text-slate-600">Clients track progress in real time; teams collaborate without emails or spreadsheets.</p>
           </div>
-          <div className="rounded-3xl border border-white/10 bg-gradient-to-r from-slate-900 via-slate-900/60 to-slate-900 p-8">
-            <div className="grid gap-6 md:grid-cols-2">
+          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-lg shadow-slate-200 sm:p-8">
+            <div className="grid gap-4 sm:grid-cols-2">
               {onboardingSteps.map((step, index) => (
-                <div key={step.title} className="rounded-2xl border border-white/5 bg-white/5 p-5">
-                  <p className="text-xs font-semibold uppercase tracking-[0.3em] text-slate-400">Step {index + 1}</p>
-                  <h3 className="mt-2 text-xl font-semibold text-white">{step.title}</h3>
-                  <p className="mt-2 text-sm text-slate-300">{step.detail}</p>
+                <div key={step.title} className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+                  <p className="text-xs font-semibold uppercase tracking-[0.3em] text-slate-500">Step {index + 1}</p>
+                  <h3 className="mt-2 text-xl font-semibold text-slate-900">{step.title}</h3>
+                  <p className="mt-2 text-sm text-slate-600">{step.detail}</p>
                 </div>
               ))}
             </div>
@@ -178,38 +178,38 @@ const LandingPage = () => {
 
         <section id="security" className="grid gap-10 lg:grid-cols-2">
           <div className="space-y-4">
-            <p className="text-xs uppercase tracking-[0.35em] text-violet-200">Security</p>
+            <p className="text-xs uppercase tracking-[0.35em] text-violet-500">Security</p>
             <h2 className="text-3xl font-semibold">Bank-grade controls from day one.</h2>
-            <p className="text-slate-400">
+            <p className="text-slate-600">
               Every interaction is logged, encrypted, and permissioned. Tailor guardrails per jurisdiction while keeping a unified policy spine.
             </p>
-            <div className="rounded-3xl border border-white/10 bg-slate-900/80 p-6">
-              <p className="text-2xl font-semibold text-white">SOC 2 · ISO 27001 · GDPR ready</p>
-              <p className="mt-2 text-sm text-slate-400">Automated evidence packages available for audits and regulators.</p>
+            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-lg shadow-slate-200">
+              <p className="text-2xl font-semibold text-slate-900">SOC 2 · ISO 27001 · GDPR ready</p>
+              <p className="mt-2 text-sm text-slate-600">Automated evidence packages available for audits and regulators.</p>
             </div>
           </div>
-          <div className="space-y-4 rounded-3xl border border-white/10 bg-slate-900/50 p-6">
+          <div className="space-y-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-lg shadow-slate-200">
             {securityHighlights.map((item) => (
-              <div key={item.title} className="rounded-2xl border border-white/5 bg-white/5 p-4">
-                <h3 className="text-lg font-semibold text-white">{item.title}</h3>
-                <p className="text-sm text-slate-300">{item.description}</p>
+              <div key={item.title} className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                <h3 className="text-lg font-semibold text-slate-900">{item.title}</h3>
+                <p className="text-sm text-slate-600">{item.description}</p>
               </div>
             ))}
           </div>
         </section>
 
-        <section id="contact" className="rounded-3xl border border-white/10 bg-gradient-to-r from-blue-600/30 via-indigo-600/20 to-emerald-500/30 p-8 shadow-xl shadow-blue-900/30">
+        <section id="contact" className="rounded-3xl border border-slate-200 bg-gradient-to-r from-blue-50 via-indigo-50 to-emerald-50 p-6 shadow-xl shadow-slate-200 sm:p-8">
           <div className="grid gap-8 md:grid-cols-2">
             <div>
-              <p className="text-xs uppercase tracking-[0.35em] text-blue-100">Relationship team</p>
+              <p className="text-xs uppercase tracking-[0.35em] text-blue-600">Relationship team</p>
               <h2 className="mt-3 text-3xl font-semibold">Ready to modernize onboarding?</h2>
-              <p className="mt-2 text-slate-100">
+              <p className="mt-2 text-slate-700">
                 Meet a specialist, see tailored workflows, and connect compliance, legal, and treasury in a single experience.
               </p>
             </div>
             <div className="flex flex-col gap-4 text-sm text-slate-900 md:text-right">
-              <p className="text-lg font-semibold text-white md:text-right">relationships@xbto.com</p>
-              <p className="text-white/90">+1 (305) 555-0195</p>
+              <p className="text-lg font-semibold md:text-right">relationships@xbto.com</p>
+              <p className="text-slate-700">+1 (305) 555-0195</p>
               <div className="flex flex-wrap gap-4 md:justify-end">
                 <Link to="/signup" className="rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-900">
                   Schedule a strategy call
@@ -217,7 +217,7 @@ const LandingPage = () => {
                 <button
                   type="button"
                   onClick={() => setIsChatOpen(true)}
-                  className="rounded-full border border-white/60 px-5 py-3 text-sm font-semibold text-white"
+                  className="rounded-full border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-900 hover:border-slate-500"
                 >
                   Ping the assistant
                 </button>

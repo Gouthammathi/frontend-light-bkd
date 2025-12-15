@@ -36,22 +36,22 @@ const OtpPage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 px-6 py-12 text-white">
-      <div className="mx-auto max-w-4xl rounded-3xl border border-white/10 bg-white/5 p-10 shadow-2xl shadow-emerald-900/30">
-        <div className="flex flex-col gap-4 border-b border-white/10 pb-6 md:flex-row md:items-center md:justify-between">
+    <div className="min-h-screen bg-slate-50 px-4 py-10 text-slate-900 sm:px-6 sm:py-12">
+      <div className="mx-auto max-w-4xl rounded-3xl border border-slate-200 bg-white p-8 shadow-2xl shadow-slate-200 sm:p-10">
+        <div className="flex flex-col gap-4 border-b border-slate-200 pb-6 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="text-xs uppercase tracking-[0.35em] text-emerald-200">Secure verification</p>
+            <p className="text-xs uppercase tracking-[0.35em] text-emerald-500">Secure verification</p>
             <h1 className="mt-2 text-3xl font-semibold">Step 2 · Enter your OTP</h1>
-            <p className="text-sm text-slate-400">
+            <p className="text-sm text-slate-600">
               We sent a six-digit code to your registered email and mobile. Enter it below to complete account creation.
             </p>
           </div>
-          <Link to="/signup" className="text-sm text-slate-400 transition hover:text-white">
+          <Link to="/signup" className="text-sm text-slate-500 transition hover:text-slate-900">
             ← Edit submission
           </Link>
         </div>
 
-        <div className="mt-8 rounded-3xl border border-emerald-400/30 bg-slate-950/70 p-8">
+        <div className="mt-8 rounded-3xl border border-emerald-100 bg-white p-8 shadow-lg shadow-emerald-50">
           <div className="flex flex-wrap justify-center gap-3">
             {digits.map((digit, index) => (
               <input
@@ -65,7 +65,7 @@ const OtpPage = () => {
                 value={digit}
                 onChange={(event) => handleChange(index, event.target.value)}
                 onKeyDown={(event) => handleKeyDown(index, event)}
-                className="h-16 w-14 rounded-2xl border border-emerald-300/60 bg-slate-900 text-center text-2xl font-semibold text-white outline-none transition focus:border-emerald-300 focus:ring-2 focus:ring-emerald-300/40"
+                className="h-16 w-14 rounded-2xl border border-emerald-200 bg-slate-50 text-center text-2xl font-semibold text-slate-900 outline-none transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-300/40"
               />
             ))}
           </div>
@@ -73,10 +73,10 @@ const OtpPage = () => {
             type="button"
             onClick={handleVerifyOtp}
             disabled={!isComplete}
-            className={`mt-8 w-full rounded-2xl px-4 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-400/30 ${
+            className={`mt-8 w-full rounded-2xl px-4 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-200 ${
               isComplete
                 ? 'bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400'
-                : 'cursor-not-allowed bg-emerald-900/40 text-slate-400'
+                : 'cursor-not-allowed bg-emerald-100 text-slate-400'
             }`}
           >
             Verify OTP & continue
@@ -84,7 +84,7 @@ const OtpPage = () => {
           <button
             type="button"
             onClick={handleResend}
-            className="mt-4 w-full text-xs font-semibold text-emerald-300 hover:text-white"
+            className="mt-4 w-full text-xs font-semibold text-emerald-600 hover:text-emerald-800"
           >
             Resend code
           </button>

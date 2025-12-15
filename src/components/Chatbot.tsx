@@ -121,19 +121,19 @@ const FloatingChatbot = ({ isOpen, onToggle }: FloatingChatbotProps) => {
   }
 
   return (
-    <div className="pointer-events-none fixed bottom-6 right-6 z-40">
+    <div className="pointer-events-none fixed bottom-4 right-4 z-40 sm:bottom-6 sm:right-6">
       {isOpen && (
-        <div className="pointer-events-auto mb-4 w-[22rem] rounded-3xl border border-white/10 bg-slate-900/95 p-4 text-white shadow-2xl shadow-blue-800/30 backdrop-blur">
+        <div className="pointer-events-auto mb-4 w-full max-w-xs rounded-3xl border border-slate-200 bg-white p-4 text-slate-900 shadow-2xl shadow-slate-300 sm:max-w-sm md:w-[22rem]">
           <div className="flex items-start justify-between">
             <div>
-              <p className="text-xs uppercase tracking-widest text-blue-300">Live assistant</p>
-              <h4 className="text-lg font-semibold text-white">KYC Concierge</h4>
-              <p className="text-xs text-slate-400">Docs, compliance & onboarding support</p>
+              <p className="text-xs uppercase tracking-widest text-blue-500">Live assistant</p>
+              <h4 className="text-lg font-semibold text-slate-900">KYC Concierge</h4>
+              <p className="text-xs text-slate-500">Docs, compliance & onboarding support</p>
             </div>
             <button
               type="button"
               onClick={onToggle}
-              className="rounded-full border border-white/10 p-1.5 text-slate-400 transition hover:border-white/40 hover:text-white"
+              className="rounded-full border border-slate-200 p-1.5 text-slate-500 transition hover:border-slate-400 hover:text-slate-900"
               aria-label="Minimize chatbot"
             >
               <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">
@@ -142,14 +142,14 @@ const FloatingChatbot = ({ isOpen, onToggle }: FloatingChatbotProps) => {
             </button>
           </div>
 
-          <div className="mt-4 h-64 space-y-3 overflow-y-auto rounded-2xl bg-slate-950/40 p-3">
+          <div className="mt-4 h-64 space-y-3 overflow-y-auto rounded-2xl bg-slate-50 p-3">
             {messages.map((msg) => (
               <div
                 key={msg.id}
                 className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm ${
                   msg.sender === 'user'
-                    ? 'ml-auto bg-blue-500/80 text-white'
-                    : 'bg-white/10 text-slate-100'
+                    ? 'ml-auto bg-blue-500 text-white'
+                    : 'bg-white text-slate-700 shadow-sm'
                 }`}
               >
                 {msg.text}
@@ -160,8 +160,8 @@ const FloatingChatbot = ({ isOpen, onToggle }: FloatingChatbotProps) => {
               <div
                 className={`rounded-2xl border px-3 py-2 text-xs ${
                   validationResult.error
-                    ? 'border-red-400/40 bg-red-400/5 text-red-200'
-                    : 'border-emerald-400/40 bg-emerald-400/5 text-emerald-200'
+                    ? 'border-red-200 bg-red-50 text-red-700'
+                    : 'border-emerald-200 bg-emerald-50 text-emerald-700'
                 }`}
               >
                 <p className="font-semibold">
@@ -180,9 +180,9 @@ const FloatingChatbot = ({ isOpen, onToggle }: FloatingChatbotProps) => {
                 {validationResult.data && (
                   <div className="mt-2 grid grid-cols-2 gap-1 text-[11px]">
                     {Object.entries(validationResult.data).map(([key, value]) => (
-                      <div key={key} className="rounded-lg bg-black/20 px-2 py-1">
-                        <p className="text-[10px] uppercase text-white/50">{key.replace(/_/g, ' ')}</p>
-                        <p className="font-semibold text-white">{value || 'N/A'}</p>
+                      <div key={key} className="rounded-lg bg-white px-2 py-1 shadow-sm">
+                        <p className="text-[10px] uppercase text-slate-500">{key.replace(/_/g, ' ')}</p>
+                        <p className="font-semibold text-slate-900">{value || 'N/A'}</p>
                       </div>
                     ))}
                   </div>
@@ -191,31 +191,31 @@ const FloatingChatbot = ({ isOpen, onToggle }: FloatingChatbotProps) => {
             )}
 
             {loading && (
-              <div className="text-center text-xs text-slate-400">Assistant is typing…</div>
+              <div className="text-center text-xs text-slate-500">Assistant is typing…</div>
             )}
             <div ref={messagesEndRef} />
           </div>
 
           <div className="mt-3 space-y-3">
-            <div className="flex items-center gap-2 rounded-2xl border border-white/10 bg-slate-950/40 px-3 py-2">
+            <div className="flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-3 py-2 shadow-sm">
               <textarea
                 value={input}
                 onChange={(event) => setInput(event.target.value)}
                 onKeyDown={handleKeyDown}
                 rows={2}
                 placeholder="Ask about onboarding steps or enter an ID number…"
-                className="w-full resize-none bg-transparent text-sm text-white outline-none"
+                className="w-full resize-none bg-transparent text-sm text-slate-900 outline-none"
               />
               <button
                 type="button"
                 onClick={handleSend}
-                className="rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-500 px-3 py-2 text-sm font-semibold text-white shadow-lg shadow-blue-800/50 transition hover:scale-[1.02]"
+                className="rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-500 px-3 py-2 text-sm font-semibold text-white shadow-lg shadow-blue-300 transition hover:scale-[1.02]"
               >
                 Send
               </button>
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
-              <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-dashed border-white/20 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:border-white/50">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+              <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-dashed border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-slate-500">
                 <input
                   type="file"
                   accept=".pdf,.png,.jpg,.jpeg,.txt,.md"
@@ -237,7 +237,7 @@ const FloatingChatbot = ({ isOpen, onToggle }: FloatingChatbotProps) => {
       <button
         type="button"
         onClick={onToggle}
-        className="pointer-events-auto flex items-center gap-3 rounded-full border border-white/15 bg-gradient-to-r from-blue-500 via-indigo-500 to-violet-500 px-5 py-3 text-sm font-semibold text-white shadow-xl shadow-indigo-800/40"
+        className="pointer-events-auto flex w-full max-w-[11rem] items-center justify-center gap-3 rounded-full border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-900 shadow-xl shadow-slate-300 sm:max-w-none sm:px-5"
         aria-expanded={isOpen}
       >
         <svg
